@@ -1,0 +1,238 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    touch-action: none;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background: #172033;
+  }
+
+  button {
+    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
+  }
+}
+
+.font-display {
+  font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Tactile crisp game buttons (no backdrop-blur over WebGL) */
+.hud-chip {
+  background: rgba(18, 28, 48, 0.86);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 0 rgba(10, 16, 30, 0.55);
+}
+
+.btn-game {
+  transition: transform 90ms ease, box-shadow 90ms ease, filter 90ms ease;
+}
+.btn-game:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgba(10, 16, 30, 0.55);
+}
+
+.btn-primary-play {
+  background: linear-gradient(180deg, #ffaa44 0%, #f97316 100%);
+  border: 3px solid #fff3df;
+  box-shadow: 0 6px 0 #b44308, 0 14px 28px rgba(0, 0, 0, 0.35);
+}
+.btn-primary-play:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #b44308, 0 6px 14px rgba(0, 0, 0, 0.3);
+}
+
+.btn-love {
+  background: linear-gradient(180deg, #ff6b93 0%, #e11d48 100%);
+  border: 2px solid #ffe4ec;
+  box-shadow: 0 4px 0 #9f1239, 0 8px 18px rgba(225, 29, 72, 0.32);
+}
+.btn-love:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #9f1239;
+}
+
+.btn-touch {
+  background: rgba(18, 28, 48, 0.82);
+  border: 2px solid rgba(255, 255, 255, 0.26);
+  box-shadow: 0 4px 0 rgba(8, 12, 24, 0.65);
+}
+.btn-touch:active,
+.btn-touch-active {
+  transform: translateY(3px);
+  background: rgba(255, 143, 58, 0.92);
+  border-color: #fff3df;
+  box-shadow: 0 1px 0 rgba(130, 52, 6, 0.8);
+}
+
+@keyframes floatHeartUp {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0) scale(0.45) rotate(var(--rot, 0deg));
+  }
+  16% {
+    opacity: 1;
+    transform: translate(-50%, -26px) scale(1.1) rotate(var(--rot, 0deg));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--drift, 0px)), -240px) scale(0.85) rotate(calc(var(--rot, 0deg) + 18deg));
+  }
+}
+
+.heart-burst-item {
+  position: absolute;
+  pointer-events: none;
+  animation: floatHeartUp var(--dur, 1.35s) cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes toastPop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -14px) scale(0.88);
+  }
+  12% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1.03);
+  }
+  20% {
+    transform: translate(-50%, 0) scale(1);
+  }
+  84% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -10px) scale(0.95);
+  }
+}
+
+.toast-zeze {
+  animation: toastPop 3.1s ease forwards;
+}
+
+@keyframes screenFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.screen-enter {
+  animation: screenFadeIn 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes modalPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-enter {
+  animation: modalPopIn 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes surpriseBanner {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -20px) scale(0.82);
+  }
+  12% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1.04);
+  }
+  20% {
+    transform: translate(-50%, 0) scale(1);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -16px) scale(0.94);
+  }
+}
+
+.surprise-enter {
+  animation: surpriseBanner 4.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes dangerEdge {
+  0%, 100% {
+    opacity: 0.28;
+  }
+  50% {
+    opacity: 0.68;
+  }
+}
+
+.danger-vignette {
+  pointer-events: none;
+  box-shadow: inset 0 0 85px 22px rgba(239, 68, 68, 0.72);
+  animation: dangerEdge 0.7s ease-in-out infinite;
+}
+
+.btn-secondary-teal {
+  background: linear-gradient(180deg, #2dd4bf 0%, #0d9488 100%);
+  border: 2px solid #ccfbf1;
+  box-shadow: 0 4px 0 #115e59, 0 8px 18px rgba(13, 148, 136, 0.28);
+}
+.btn-secondary-teal:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #115e59;
+}
+
+.btn-menu-dark {
+  background: rgba(18, 28, 48, 0.88);
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 4px 0 rgba(8, 12, 24, 0.65);
+}
+.btn-menu-dark:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgba(8, 12, 24, 0.65);
+}
+
+.title-shadow {
+  text-shadow: 0 5px 0 rgba(18, 28, 48, 0.9), 0 12px 24px rgba(0, 0, 0, 0.35);
+}
+
+.hud-text-shadow {
+  text-shadow: 0 2px 0 rgba(12, 18, 34, 0.9);
+}
+
+/* Safe area padding helpers for notched phones */
+.safe-top {
+  padding-top: max(12px, env(safe-area-inset-top));
+}
+.safe-bottom {
+  padding-bottom: max(14px, env(safe-area-inset-bottom));
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

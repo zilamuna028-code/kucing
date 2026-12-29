@@ -1,0 +1,10 @@
+{
+  "name": "CAT & RUN — ZEZE EDITION",
+  "short_name": "Cat & Run",
+  "description": "3D Endless Runner kucing lucu di jalanan kota penuh warna dengan kejutan manis dari Zeze.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#172033",
+  "theme_color": "#172033"
+}

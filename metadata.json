@@ -1,0 +1,6 @@
+{
+  "name": "OYEN CHAOS: The Stress Destroyer",
+  "description": "Game 3D cartoon super absurd dan lucu untuk melepas stres bersama Oyen, kucing oren paling rusuh sekampung.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
